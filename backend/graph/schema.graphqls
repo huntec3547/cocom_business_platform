@@ -1,0 +1,185 @@
+# GraphQL schema example
+#
+# https://gqlgen.com/getting-started/
+
+type Query {
+  # Healthcare
+  products(businessUnit: BusinessUnit!): [Product!]!
+  product(id: ID!): Product
+  orders(status: OrderStatus): [Order!]!
+  
+  # Retirement
+  clients: [RetirementClient!]!
+  client(id: ID!): RetirementClient
+  plans(clientId: ID!): [RetirementPlan!]!
+}
+
+type Mutation {
+  # Healthcare
+  createProduct(input: CreateProductInput!): Product!
+  updateInventory(productId: ID!, quantity: Int!): Product!
+  createOrder(input: CreateOrderInput!): Order!
+  
+  # Retirement
+  createClient(input: CreateClientInput!): RetirementClient!
+  createPlan(input: CreatePlanInput!): RetirementPlan!
+  updatePortfolio(clientId: ID!, input: PortfolioInput!): Portfolio!
+}
+
+enum BusinessUnit {
+  HEALTHCARE
+  RETIREMENT
+}
+
+type Product {
+  id: ID!
+  name: String!
+  category: String!
+  sku: String!
+  price: Float!
+  inventory: Int!
+  supplier: String!
+  businessUnit: BusinessUnit!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Order {
+  id: ID!
+  customerId: ID!
+  products: [OrderItem!]!
+  status: OrderStatus!
+  total: Float!
+  shippingAddress: Address!
+  createdAt: String!
+}
+
+type OrderItem {
+  productId: ID!
+  product: Product!
+  quantity: Int!
+  price: Float!
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+type RetirementClient {
+  id: ID!
+  firstName: String!
+  lastName: String!
+  email: String!
+  phone: String!
+  dateOfBirth: String!
+  retirementAge: Int!
+  plans: [RetirementPlan!]!
+  portfolio: Portfolio
+  createdAt: String!
+}
+
+type RetirementPlan {
+  id: ID!
+  clientId: ID!
+  planType: PlanType!
+  targetAmount: Float!
+  currentBalance: Float!
+  monthlyContribution: Float!
+  projectedRetirementDate: String!
+  riskTolerance: RiskTolerance!
+}
+
+enum PlanType {
+  IRA
+  ROTH_IRA
+  PLAN_401K
+  PENSION
+  ANNUITY
+}
+
+enum RiskTolerance {
+  CONSERVATIVE
+  MODERATE
+  AGGRESSIVE
+}
+
+type Portfolio {
+  id: ID!
+  clientId: ID!
+  totalValue: Float!
+  allocations: [Allocation!]!
+  lastRebalanced: String!
+}
+
+type Allocation {
+  assetClass: String!
+  percentage: Float!
+  value: Float!
+}
+
+type Address {
+  street: String!
+  city: String!
+  state: String!
+  zipCode: String!
+  country: String!
+}
+
+input CreateProductInput {
+  name: String!
+  category: String!
+  sku: String!
+  price: Float!
+  inventory: Int!
+  supplier: String!
+}
+
+input CreateOrderInput {
+  customerId: ID!
+  items: [OrderItemInput!]!
+  shippingAddress: AddressInput!
+}
+
+input OrderItemInput {
+  productId: ID!
+  quantity: Int!
+}
+
+input AddressInput {
+  street: String!
+  city: String!
+  state: String!
+  zipCode: String!
+  country: String!
+}
+
+input CreateClientInput {
+  firstName: String!
+  lastName: String!
+  email: String!
+  phone: String!
+  dateOfBirth: String!
+  retirementAge: Int!
+}
+
+input CreatePlanInput {
+  clientId: ID!
+  planType: PlanType!
+  targetAmount: Float!
+  monthlyContribution: Float!
+  projectedRetirementDate: String!
+  riskTolerance: RiskTolerance!
+}
+
+input PortfolioInput {
+  allocations: [AllocationInput!]!
+}
+
+input AllocationInput {
+  assetClass: String!
+  percentage: Float!
+}

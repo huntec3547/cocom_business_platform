@@ -1,0 +1,25 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@urql/svelte": "^5.0.0",
+    "graphql": "^16.11.0",
+    "svelte": "^5.39.7"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-auto": "^6.1.0",
+    "@sveltejs/kit": "^2.43.5",
+    "@types/node": "^24.6.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
+  }
+}
